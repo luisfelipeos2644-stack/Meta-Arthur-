@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meta Nintendo do Arthur</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#006b36,#ffdf00,#003b8f);min-height:100vh;color:#10233f;display:flex;align-items:center;justify-content:center;padding:18px}.card{width:100%;max-width:470px;background:#fff;border-radius:28px;box-shadow:0 18px 45px rgba(0,0,0,.28);overflow:hidden;text-align:center}.top{background:linear-gradient(135deg,#003b8f,#007a3d);padding:22px 18px;color:#fff}.top h1{margin:0;font-size:30px}.top p{margin:8px 0 0;font-size:17px}.photo{width:170px;height:170px;object-fit:cover;border-radius:50%;border:7px solid #ffdf00;margin:20px auto 5px;display:block}.content{padding:18px 22px 24px}.goal{font-size:22px;font-weight:800;margin:12px 0}.progress-wrap{background:#e7edf3;border-radius:999px;overflow:hidden;height:30px;margin:18px 0 8px;border:2px solid #d5dce5}.bar{height:100%;width:0%;background:linear-gradient(90deg,#00a84f,#ffdf00);border-radius:999px;transition:width .6s ease}.percent{font-weight:800;color:#007a3d;font-size:18px}.values{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.box{background:#f4f7fb;border-radius:16px;padding:12px;border:1px solid #dce4ee}.box strong{display:block;font-size:13px;color:#58708b}.box span{font-size:20px;font-weight:800}.pix{background:#003b8f;color:#fff;border-radius:18px;padding:15px;margin-top:14px}.pix h2{font-size:18px;margin:0 0 8px}.pix .key{font-size:22px;font-weight:900;color:#ffdf00}.name{font-weight:700;margin-top:5px}.thanks{font-size:15px;line-height:1.4;margin-top:14px}.note{font-size:12px;color:#667;margin-top:12px}</style>
+</head>
+<body>
+<div class="card">
+  <div class="top"><h1>🎮 Meta Nintendo do Arthur</h1><p>Ajude o Arthur a realizar esse sonho!</p></div>
+  <img class="photo" src="arthur.jpg" alt="Foto do Arthur">
+  <div class="content">
+    <div class="goal">Arthur • 6 anos ⚽</div>
+    <div class="progress-wrap"><div class="bar" id="bar"></div></div>
+    <div class="percent" id="percent">0%</div>
+    <div class="values">
+      <div class="box"><strong>Meta</strong><span id="meta">R$ 2.800,00</span></div>
+      <div class="box"><strong>Arrecadado</strong><span id="arrecadado">R$ 0,00</span></div>
+    </div>
+    <div class="box"><strong>Falta</strong><span id="falta">R$ 2.800,00</span></div>
+    <div class="pix"><h2>Chave Pix</h2><div class="key">(95)99174-8005</div><div class="name">Anny vitória Nunes da conceição</div></div>
+    <div class="thanks">O mais importante é a sua presença para comemorar esse dia tão especial! 💚</div>
+    <div class="note">Atualize apenas a planilha Google para mudar os valores desta página.</div>
+  </div>
+</div>
+<script>
+const GOOGLE_SHEET_CSV_URL = "COLE_AQUI_O_LINK_CSV"; // cole aqui o link CSV publicado da planilha
+let meta = 2800;
+let arrecadado = 0;
+function brl(n){return Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});} 
+function render(){const falta=Math.max(meta-arrecadado,0);const pct=meta>0?Math.min((arrecadado/meta)*100,100):0;document.getElementById('meta').textContent=brl(meta);document.getElementById('arrecadado').textContent=brl(arrecadado);document.getElementById('falta').textContent=brl(falta);document.getElementById('percent').textContent=Math.round(pct)+'% arrecadado';document.getElementById('bar').style.width=pct+'%';}
+async function loadSheet(){try{if(!GOOGLE_SHEET_CSV_URL || GOOGLE_SHEET_CSV_URL.includes('COLE_AQUI')){render();return;}const r=await fetch(GOOGLE_SHEET_CSV_URL+'&cache=' + Date.now());const t=await r.text();const lines=t.trim().split(/\r?\n/);const vals=lines[1].split(',');meta=parseFloat(vals[0].replace('.','').replace(',','.'))||meta;arrecadado=parseFloat(vals[1].replace('.','').replace(',','.'))||0;render();}catch(e){render();}}
+loadSheet();
+</script>
+</body>
+</html>
