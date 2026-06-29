@@ -1,38 +1,71 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Meta Nintendo do Arthur</title>
-<style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#006b36,#ffdf00,#003b8f);min-height:100vh;color:#10233f;display:flex;align-items:center;justify-content:center;padding:18px}.card{width:100%;max-width:470px;background:#fff;border-radius:28px;box-shadow:0 18px 45px rgba(0,0,0,.28);overflow:hidden;text-align:center}.top{background:linear-gradient(135deg,#003b8f,#007a3d);padding:22px 18px;color:#fff}.top h1{margin:0;font-size:30px}.top p{margin:8px 0 0;font-size:17px}.photo{width:170px;height:170px;object-fit:cover;border-radius:50%;border:7px solid #ffdf00;margin:20px auto 5px;display:block}.content{padding:18px 22px 24px}.goal{font-size:22px;font-weight:800;margin:12px 0}.progress-wrap{background:#e7edf3;border-radius:999px;overflow:hidden;height:30px;margin:18px 0 8px;border:2px solid #d5dce5}.bar{height:100%;width:0%;background:linear-gradient(90deg,#00a84f,#ffdf00);border-radius:999px;transition:width .6s ease}.percent{font-weight:800;color:#007a3d;font-size:18px}.values{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.box{background:#f4f7fb;border-radius:16px;padding:12px;border:1px solid #dce4ee}.box strong{display:block;font-size:13px;color:#58708b}.box span{font-size:20px;font-weight:800}.pix{background:#003b8f;color:#fff;border-radius:18px;padding:15px;margin-top:14px}.pix h2{font-size:18px;margin:0 0 8px}.pix .key{font-size:22px;font-weight:900;color:#ffdf00}.name{font-weight:700;margin-top:5px}.thanks{font-size:15px;line-height:1.4;margin-top:14px}.note{font-size:12px;color:#667;margin-top:12px}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Nintendo do Arthur</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(160deg,#003b8f,#009b3a);color:#10233f;padding:18px} .page{max-width:920px;margin:auto;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25);border:6px solid #ffdf00}.hero{background:linear-gradient(135deg,#003b8f,#001b4d);color:white;padding:28px;text-align:center}.hero h1{margin:0;font-size:38px;line-height:1.05}.hero p{font-size:18px;margin:12px 0 0}.photo{width:100%;display:block;max-height:520px;object-fit:cover;object-position:top center}.content{padding:24px}.tag{display:inline-block;background:#009b3a;color:#fff;padding:12px 18px;border-radius:999px;font-weight:bold;margin-bottom:18px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}.box{background:#f3f8ff;border:1px solid #dce9ff;border-radius:16px;padding:14px;text-align:center}.box strong{display:block;color:#003b8f}.big{font-size:26px;font-weight:800;color:#009b3a}.progress{height:24px;background:#e7eef8;border-radius:999px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0%;background:linear-gradient(90deg,#009b3a,#ffdf00)}.pix{background:#f8fff8;border:2px dashed #009b3a;border-radius:20px;padding:20px;margin-top:20px;text-align:center}.pix h2{margin-top:0}.pixkey{font-size:26px;font-weight:900;color:#003b8f;margin:12px 0}.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px 18px;font-size:18px;font-weight:800;margin-top:12px;text-decoration:none;text-align:center;cursor:pointer}.green{background:#009b3a;color:#fff}.blue{background:#003b8f;color:#fff}.msg{margin-top:10px;font-weight:bold;color:#009b3a;min-height:24px}.footer{background:#003b8f;color:white;text-align:center;padding:20px;font-weight:bold}.small{font-size:14px;color:#516070}@media(max-width:650px){body{padding:8px}.hero h1{font-size:30px}.grid{grid-template-columns:1fr}.content{padding:18px}.pixkey{font-size:22px}.photo{max-height:none}}
+  </style>
 </head>
 <body>
-<div class="card">
-  <div class="top"><h1>🎮 Meta Nintendo do Arthur</h1><p>Ajude o Arthur a realizar esse sonho!</p></div>
-  <img class="photo" src="arthur.jpg" alt="Foto do Arthur">
-  <div class="content">
-    <div class="goal">Arthur • 6 anos ⚽</div>
-    <div class="progress-wrap"><div class="bar" id="bar"></div></div>
-    <div class="percent" id="percent">0%</div>
-    <div class="values">
-      <div class="box"><strong>Meta</strong><span id="meta">R$ 2.800,00</span></div>
-      <div class="box"><strong>Arrecadado</strong><span id="arrecadado">R$ 0,00</span></div>
-    </div>
-    <div class="box"><strong>Falta</strong><span id="falta">R$ 2.800,00</span></div>
-    <div class="pix"><h2>Chave Pix</h2><div class="key">(95)99174-8005</div><div class="name">Anny vitória Nunes da conceição</div></div>
-    <div class="thanks">O mais importante é a sua presença para comemorar esse dia tão especial! 💚</div>
-    <div class="note">Atualize apenas a planilha Google para mudar os valores desta página.</div>
-  </div>
-</div>
-<script>
-const GOOGLE_SHEET_CSV_URL = "COLE_AQUI_O_LINK_CSV"; // cole aqui o link CSV publicado da planilha
-let meta = 2800;
-let arrecadado = 0;
-function brl(n){return Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});} 
-function render(){const falta=Math.max(meta-arrecadado,0);const pct=meta>0?Math.min((arrecadado/meta)*100,100):0;document.getElementById('meta').textContent=brl(meta);document.getElementById('arrecadado').textContent=brl(arrecadado);document.getElementById('falta').textContent=brl(falta);document.getElementById('percent').textContent=Math.round(pct)+'% arrecadado';document.getElementById('bar').style.width=pct+'%';}
-async function loadSheet(){try{if(!GOOGLE_SHEET_CSV_URL || GOOGLE_SHEET_CSV_URL.includes('COLE_AQUI')){render();return;}const r=await fetch(GOOGLE_SHEET_CSV_URL+'&cache=' + Date.now());const t=await r.text();const lines=t.trim().split(/\r?\n/);const vals=lines[1].split(',');meta=parseFloat(vals[0].replace('.','').replace(',','.'))||meta;arrecadado=parseFloat(vals[1].replace('.','').replace(',','.'))||0;render();}catch(e){render();}}
-loadSheet();
-</script>
+  <main class="page">
+    <section class="hero">
+      <h1>🎮 Meta Nintendo do Arthur ⚽</h1>
+      <p>Aniversário de 6 anos • Tema Copa 🇧🇷</p>
+    </section>
+
+    <img class="photo" src="arthur.jpg" alt="Foto do Arthur com camisa do Brasil" />
+
+    <section class="content">
+      <div class="tag">Ajude o Arthur a marcar esse golaço!</div>
+      <p>O Arthur sonha em ganhar um Nintendo, e decidimos transformar esse sonho em um objetivo coletivo. Estamos arrecadando via Pix na forma de presente.</p>
+
+      <div class="grid">
+        <div class="box"><strong>Meta</strong><span class="big" id="metaTxt">R$ 2.300,00</span></div>
+        <div class="box"><strong>Arrecadado</strong><span class="big" id="arrecadadoTxt">R$ 0,00</span></div>
+        <div class="box"><strong>Faltam</strong><span class="big" id="faltaTxt">R$ 2.300,00</span></div>
+      </div>
+
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <p class="small" id="percentTxt">0% da meta alcançada</p>
+
+      <section class="pix">
+        <h2>Faça sua contribuição via Pix 💚</h2>
+        <p><strong>Chave Pix:</strong></p>
+        <div class="pixkey" id="pixKey">(95) 99174-8005</div>
+        <p><strong>Anny Vitória Nunes da Conceição</strong></p>
+        <button class="btn green" onclick="copiarPix()">📋 Copiar chave Pix</button>
+        <div class="msg" id="msg"></div>
+        <a class="btn blue" href="https://wa.me/5595984194229?text=Oi%2C%20fiz%20uma%20contribui%C3%A7%C3%A3o%20para%20a%20Meta%20Nintendo%20do%20Arthur%20%F0%9F%8E%AE" target="_blank">💬 Enviar comprovante no WhatsApp</a>
+        <a class="btn green" href="https://wa.me/?text=Ajude%20o%20Arthur%20a%20realizar%20o%20sonho%20do%20Nintendo%20%F0%9F%8E%AE%20https%3A%2F%2Fluisfelipeos2644-stack.github.io%2FMeta-Arthur-%2F" target="_blank">📲 Compartilhar campanha</a>
+      </section>
+    </section>
+
+    <footer class="footer">💛 O mais importante é a sua presença e carinho. Obrigado por fazer parte desse sonho! 💙</footer>
+  </main>
+
+  <script>
+    const META = 2300;
+    const ARRECADADO = 0; // Para atualizar, troque somente este número. Ex: 350
+    const PIX = '(95) 99174-8005';
+
+    function dinheiro(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}    
+    const falta = Math.max(META - ARRECADADO, 0);
+    const percent = Math.min((ARRECADADO / META) * 100, 100);
+    document.getElementById('metaTxt').textContent = dinheiro(META);
+    document.getElementById('arrecadadoTxt').textContent = dinheiro(ARRECADADO);
+    document.getElementById('faltaTxt').textContent = dinheiro(falta);
+    document.getElementById('bar').style.width = percent + '%';
+    document.getElementById('percentTxt').textContent = Math.round(percent) + '% da meta alcançada';
+
+    function copiarPix(){
+      navigator.clipboard.writeText(PIX).then(()=>{
+        document.getElementById('msg').textContent = '✅ Chave Pix copiada!';
+      }).catch(()=>{
+        document.getElementById('msg').textContent = 'Copie a chave: ' + PIX;
+      });
+    }
+  </script>
 </body>
 </html>
